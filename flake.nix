@@ -32,7 +32,7 @@
             default = pkgs.stdenv.mkDerivation {
                 name = "hugo-blog";
                 src = self;
-                buildInputs = [ pkgs.git ];
+                buildInputs = [ pkgs.git pkgs.dart-sass ];
                 configurePhase = ''
                     mkdir -p "themes/hugo-coder"
                     cp -rvf ${hugo-coder}/* "themes/hugo-coder"
@@ -41,7 +41,7 @@
                 '';
                 buildPhase = ''
                     mkdir -p data
-                    echo "git_hash_short: ${self.shortRev}" > data/git.yml
+                    echo "git_hash_short: ${self.shortRev or self.dirtyShortRev}" > data/git.yml
                     ${pkgs.hugo}/bin/hugo --minify
                 '';
                 installPhase = "gzip -k -6 $(find public -type f) && cp -r public $out && cp -r data $out";
