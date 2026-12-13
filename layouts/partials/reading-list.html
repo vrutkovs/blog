@@ -1,7 +1,7 @@
 <section class="container page">
     <article>
         <header>
-            <h1>What I'm Reading: {{ .Title }}</h1>
+            <h1>What I'm Reading: {{ .LinkTitle }}</h1>
             <div class="post-meta">
                 <div class="date">
                     <span class="posted-on">
@@ -13,6 +13,9 @@
                     </span>
                 </div>
             </div>
+            {{ with .Params.comments }}
+            <p><a href="https://{{ .host }}/@{{ .username }}/{{ .id }}">Discuss on Mastodon</a></p>
+            {{ end }}
         </header>
 
         <div>{{ .Content }}</div>

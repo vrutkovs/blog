@@ -29,7 +29,7 @@
       {{ $.Scratch.Set "currentYear" $year }}
     {{ end }}
     <li>
-      <a href="{{ .Params.ExternalLink | default .RelPermalink }}">{{ .Title }}</a>
+      <a href="{{ .Params.ExternalLink | default .RelPermalink }}">{{ .LinkTitle }}</a>
     </li>
   {{ end }}
   {{ if ne ($.Scratch.Get "currentYear") "" }}</ul>{{ end }}
