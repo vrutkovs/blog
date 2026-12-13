@@ -1,5 +1,6 @@
 ---
 title: "01-07 November 2025"
+linkTitle: "01-07 November 2025"
 date: 2025-11-07T00:00:00+02:00
 draft: false
 type: "reading-list"

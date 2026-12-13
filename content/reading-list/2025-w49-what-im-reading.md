@@ -1,5 +1,6 @@
 ---
 title: "29 November - 5 December 2025"
+linkTitle: "29 November - 5 December 2025"
 date: 2025-12-06T00:00:00+02:00
 draft: false
 type: "reading-list"
