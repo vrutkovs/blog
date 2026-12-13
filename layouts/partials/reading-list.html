@@ -11,11 +11,13 @@
                             }}</i
                         >
                     </span>
+                    {{ with .Params.comments }}
+                    &nbsp;
+                    <span><a href="https://{{ .host }}/@{{ .username }}/{{ .id }}">Discuss on Mastodon</a></span>
+                    {{ end }}
                 </div>
             </div>
-            {{ with .Params.comments }}
-            <p><a href="https://{{ .host }}/@{{ .username }}/{{ .id }}">Discuss on Mastodon</a></p>
-            {{ end }}
+
         </header>
 
         <div>{{ .Content }}</div>
